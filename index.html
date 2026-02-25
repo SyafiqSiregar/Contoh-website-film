@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Film Independen 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        dark: '#0a0a0a',
+                        darker: '#050505',
+                        darkcard: '#111111'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Timeline specific styling */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: #333;
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 20px;
+                transform: none;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                text-align: left !important;
+            }
+
+            .timeline-dot {
+                left: 20px !important;
+                transform: translateX(-50%) !important;
+            }
+
+            .timeline-content {
+                width: 100% !important;
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-gray-300 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-serif font-bold text-white tracking-wider">
+                        FF<span class="text-gold-500">INDIE</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex space-x-6 items-center">
+                    <a href="#home" class="text-sm font-medium hover:text-gold-400 transition">Beranda</a>
+                    <a href="#about" class="text-sm font-medium hover:text-gold-400 transition">Tentang</a>
+                    <a href="#timeline" class="text-sm font-medium hover:text-gold-400 transition">Jadwal</a>
+                    <a href="#awards" class="text-sm font-medium hover:text-gold-400 transition">Penghargaan</a>
+                    <a href="#jury" class="text-sm font-medium hover:text-gold-400 transition">Juri</a>
+                    <a href="#news" class="text-sm font-medium hover:text-gold-400 transition">Berita</a>
+                    <a href="#submit"
+                        class="px-5 py-2.5 bg-gold-600 hover:bg-gold-500 text-white text-sm font-semibold rounded-full transition transform hover:scale-105 shadow-lg shadow-gold-500/30">
+                        <i class="fas fa-paper-plane mr-1"></i> Submit
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu"
+            class="hidden lg:hidden bg-darker border-b border-gray-800 h-screen overflow-y-auto pb-24">
+            <div class="px-4 pt-4 pb-6 space-y-2 text-center">
+                <a href="#home"
+                    class="block px-3 py-3 text-base font-medium hover:text-gold-400 border-b border-gray-800">Beranda</a>
+                <a href="#about"
+                    class="block px-3 py-3 text-base font-medium hover:text-gold-400 border-b border-gray-800">Tentang</a>
+                <a href="#timeline"
+                    class="block px-3 py-3 text-base font-medium hover:text-gold-400 border-b border-gray-800">Jadwal
+                    Pelaksanaan</a>
+                <a href="#awards"
+                    class="block px-3 py-3 text-base font-medium hover:text-gold-400 border-b border-gray-800">Kategori
+                    Penghargaan</a>
+                <a href="#jury"
+                    class="block px-3 py-3 text-base font-medium hover:text-gold-400 border-b border-gray-800">Dewan
+                    Juri</a>
+                <a href="#news"
+                    class="block px-3 py-3 text-base font-medium hover:text-gold-400 border-b border-gray-800">Berita &
+                    Update</a>
+                <a href="#submit"
+                    class="block mt-6 mx-4 px-5 py-4 bg-gold-600 text-white font-bold rounded-lg shadow-lg">Daftarkan
+                    Film Anda</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20">
+        <!-- Background Video/Image -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=1920&q=80"
+                alt="Sinema Background"
+                class="w-full h-full object-cover scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate]" />
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/80 via-dark/70 to-dark"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-10">
+            <div
+                class="inline-block px-4 py-1.5 rounded-full border border-gold-500/50 bg-gold-500/10 text-gold-400 text-xs md:text-sm font-semibold tracking-widest uppercase mb-6 backdrop-blur-sm">
+                Open Submission 1 Jan - 30 Jun 2026
+            </div>
+            <h1
+                class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 leading-tight drop-shadow-2xl">
+                Suara Dari <br /> <span
+                    class="italic text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-yellow-300 to-gold-600">Akar
+                    Rumput</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
+                Festival Film Independen Ke-5 hadir kembali. Panggung apresiasi tertinggi untuk sineas lokal yang berani
+                mendobrak batas dan menyuarakan realitas.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#submit"
+                    class="w-full sm:w-auto px-8 py-4 bg-gold-600 hover:bg-gold-500 text-white font-bold rounded-full transition transform hover:-translate-y-1 shadow-[0_0_20px_rgba(245,158,11,0.4)]">
+                    <i class="fas fa-film mr-2"></i> Daftarkan Karya
+                </a>
+                <a href="#timeline"
+                    class="w-full sm:w-auto px-8 py-4 bg-dark/50 backdrop-blur-md border border-gray-500 hover:border-white text-white font-bold rounded-full transition transform hover:-translate-y-1">
+                    Lihat Jadwal
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown & Quick Stats -->
+    <section class="relative z-20 -mt-20 px-4 pb-16">
+        <div
+            class="max-w-5xl mx-auto bg-darkcard border border-gray-800 rounded-2xl shadow-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <h3 class="text-xl font-serif text-white mb-2">Penutupan Pendaftaran</h3>
+                <p class="text-sm text-gray-400">Pastikan film Anda disubmit sebelum batas waktu.</p>
+            </div>
+
+            <!-- Countdown -->
+            <div class="flex gap-3 md:gap-4 text-center" id="countdown">
+                <div class="bg-dark p-3 w-20 rounded-lg border border-gray-800 shadow-inner">
+                    <span id="days" class="text-2xl md:text-3xl font-bold text-gold-500 block">00</span>
+                    <span class="text-[10px] md:text-xs text-gray-500 uppercase">Hari</span>
+                </div>
+                <div class="text-2xl font-bold text-gray-600 self-center">:</div>
+                <div class="bg-dark p-3 w-20 rounded-lg border border-gray-800 shadow-inner">
+                    <span id="hours" class="text-2xl md:text-3xl font-bold text-gold-500 block">00</span>
+                    <span class="text-[10px] md:text-xs text-gray-500 uppercase">Jam</span>
+                </div>
+                <div class="text-2xl font-bold text-gray-600 self-center">:</div>
+                <div class="bg-dark p-3 w-20 rounded-lg border border-gray-800 shadow-inner">
+                    <span id="minutes" class="text-2xl md:text-3xl font-bold text-gold-500 block">00</span>
+                    <span class="text-[10px] md:text-xs text-gray-500 uppercase">Menit</span>
+                </div>
+            </div>
+
+            <a href="#" class="text-gold-400 hover:text-gold-300 text-sm font-semibold flex items-center group">
+                Unduh Guidebook <i class="fas fa-download ml-2 transform group-hover:translate-y-1 transition"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative">
+                    <!-- Photo Collage -->
+                    <div class="grid grid-cols-2 gap-4 relative">
+                        <div
+                            class="absolute -inset-10 bg-gradient-to-tr from-gold-600/20 to-transparent rounded-full blur-3xl -z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80"
+                            alt="Screening"
+                            class="rounded-xl shadow-2xl object-cover h-64 w-full transform translate-y-8">
+                        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80"
+                            alt="Awarding" class="rounded-xl shadow-2xl object-cover h-64 w-full">
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-[2px] bg-gold-500"></div>
+                        <h2 class="text-sm text-gold-500 font-bold tracking-widest uppercase">Tentang Festival</h2>
+                    </div>
+                    <h3 class="text-3xl md:text-5xl font-serif font-bold text-white mb-6 leading-tight">Membangun
+                        Ekosistem Sinema Alternatif</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed text-lg">
+                        Berdiri sejak 2021, Festival Film Independen (FFINDIE) menjadi wadah bertemunya pembuat film,
+                        kritikus, dan penikmat sinema. Kami fokus pada karya-karya yang menawarkan perspektif baru,
+                        narasi kritis, dan eksplorasi bentuk visual.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-10">
+                        <div class="border-l-2 border-gold-500 pl-4">
+                            <h4 class="text-4xl font-bold text-white mb-1">500+</h4>
+                            <p class="text-sm text-gray-500">Film Tersubmit (2025)</p>
+                        </div>
+                        <div class="border-l-2 border-gold-500 pl-4">
+                            <h4 class="text-4xl font-bold text-white mb-1">15+</h4>
+                            <p class="text-sm text-gray-500">Kota Partisipan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline / Jadwal Section -->
+    <section id="timeline" class="py-24 bg-darker relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm text-gold-500 font-bold tracking-widest uppercase mb-2">Perjalanan Festival</h2>
+                <h3 class="text-3xl md:text-5xl font-serif font-bold text-white">Jadwal Pelaksanaan</h3>
+            </div>
+
+            <div class="relative timeline-line max-w-4xl mx-auto mt-10">
+                <!-- Timeline Item 1 -->
+                <div class="relative w-full flex justify-between items-center mb-16 timeline-item">
+                    <div class="hidden md:block w-[45%] text-right pr-8 timeline-content">
+                        <h4 class="text-xl font-bold text-white">Pendaftaran Dibuka</h4>
+                        <p class="text-gray-400 text-sm mt-2">Menerima submisi film pendek fiksi, dokumenter, dan
+                            animasi melalui FilmFreeway.</p>
+                    </div>
+                    <div
+                        class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-gold-500 border-4 border-darker z-10 timeline-dot flex items-center justify-center">
+                        <div class="w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                    <div class="w-full md:w-[45%] pl-8 md:pl-8 timeline-content">
+                        <span class="text-gold-500 font-bold text-lg block mb-1">1 Januari 2026</span>
+                        <div class="md:hidden">
+                            <h4 class="text-xl font-bold text-white">Pendaftaran Dibuka</h4>
+                            <p class="text-gray-400 text-sm mt-2">Menerima submisi film melalui platform yang
+                                disediakan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative w-full flex justify-between items-center mb-16 timeline-item">
+                    <div
+                        class="w-full md:w-[45%] text-left md:text-right md:pr-8 pl-8 md:pl-0 timeline-content order-2 md:order-1">
+                        <span class="text-gold-500 font-bold text-lg block mb-1">30 Juni 2026</span>
+                        <div class="md:hidden">
+                            <h4 class="text-xl font-bold text-white">Batas Akhir Pendaftaran</h4>
+                            <p class="text-gray-400 text-sm mt-2">Formulir pendaftaran ditutup secara otomatis pada
+                                pukul 23:59 WIB.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-gray-600 border-4 border-darker z-10 timeline-dot order-1 md:order-2">
+                    </div>
+                    <div class="hidden md:block w-[45%] text-left pl-8 timeline-content order-3">
+                        <h4 class="text-xl font-bold text-white">Batas Akhir Pendaftaran</h4>
+                        <p class="text-gray-400 text-sm mt-2">Formulir pendaftaran ditutup secara otomatis pada pukul
+                            23:59 WIB.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative w-full flex justify-between items-center mb-16 timeline-item">
+                    <div class="hidden md:block w-[45%] text-right pr-8 timeline-content">
+                        <h4 class="text-xl font-bold text-white">Pengumuman Official Selection</h4>
+                        <p class="text-gray-400 text-sm mt-2">Pengumuman daftar film yang lolos seleksi resmi dan berhak
+                            tayang di festival.</p>
+                    </div>
+                    <div
+                        class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-gray-600 border-4 border-darker z-10 timeline-dot">
+                    </div>
+                    <div class="w-full md:w-[45%] pl-8 md:pl-8 timeline-content">
+                        <span class="text-gold-500 font-bold text-lg block mb-1">15 Agustus 2026</span>
+                        <div class="md:hidden">
+                            <h4 class="text-xl font-bold text-white">Pengumuman Official Selection</h4>
+                            <p class="text-gray-400 text-sm mt-2">Film yang lolos seleksi akan diumumkan via website &
+                                email.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative w-full flex justify-between items-center timeline-item">
+                    <div
+                        class="w-full md:w-[45%] text-left md:text-right md:pr-8 pl-8 md:pl-0 timeline-content order-2 md:order-1">
+                        <span class="text-gold-500 font-bold text-lg block mb-1">10-15 November 2026</span>
+                        <div class="md:hidden">
+                            <h4 class="text-xl font-bold text-white">Pekan Festival & Awarding</h4>
+                            <p class="text-gray-400 text-sm mt-2">Pemutaran film, diskusi publik, masterclass, dan
+                                ditutup dengan Malam Penganugerahan.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-gold-600 border-4 border-darker z-10 timeline-dot flex items-center justify-center order-1 md:order-2 shadow-[0_0_15px_rgba(245,158,11,0.6)]">
+                        <i class="fas fa-star text-white text-xs"></i>
+                    </div>
+                    <div class="hidden md:block w-[45%] text-left pl-8 timeline-content order-3">
+                        <h4 class="text-xl font-bold text-white">Pekan Festival & Awarding Night</h4>
+                        <p class="text-gray-400 text-sm mt-2">Pemutaran film, diskusi publik, masterclass, dan ditutup
+                            dengan Malam Penganugerahan pemenang.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kategori Penghargaan -->
+    <section id="awards" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-sm text-gold-500 font-bold tracking-widest uppercase mb-2">Kategori Kompetisi</h2>
+                    <h3 class="text-3xl md:text-5xl font-serif font-bold text-white">Penghargaan</h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Award Card 1 -->
+                <div
+                    class="bg-darkcard p-8 rounded-xl border border-gray-800 hover:border-gold-500 transition group relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 -mt-4 -mr-4 text-gray-800 opacity-20 group-hover:text-gold-500/10 transition-colors duration-500">
+                        <i class="fas fa-trophy text-9xl"></i>
+                    </div>
+                    <i class="fas fa-film text-3xl text-gold-500 mb-6 block relative z-10"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">Film Fiksi Pendek Terbaik</h4>
+                    <p class="text-sm text-gray-500 relative z-10">Durasi maksimal 30 menit. Dinilai berdasarkan
+                        kekuatan narasi dan eksekusi visual.</p>
+                </div>
+                <!-- Award Card 2 -->
+                <div
+                    class="bg-darkcard p-8 rounded-xl border border-gray-800 hover:border-gold-500 transition group relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 -mt-4 -mr-4 text-gray-800 opacity-20 group-hover:text-gold-500/10 transition-colors duration-500">
+                        <i class="fas fa-trophy text-9xl"></i>
+                    </div>
+                    <i class="fas fa-video text-3xl text-gold-500 mb-6 block relative z-10"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">Film Dokumenter Terbaik</h4>
+                    <p class="text-sm text-gray-500 relative z-10">Mengangkat realitas sosial atau potret humanis dengan
+                        riset yang mendalam.</p>
+                </div>
+                <!-- Award Card 3 -->
+                <div
+                    class="bg-darkcard p-8 rounded-xl border border-gray-800 hover:border-gold-500 transition group relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 -mt-4 -mr-4 text-gray-800 opacity-20 group-hover:text-gold-500/10 transition-colors duration-500">
+                        <i class="fas fa-trophy text-9xl"></i>
+                    </div>
+                    <i class="fas fa-clapperboard text-3xl text-gold-500 mb-6 block relative z-10"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">Sutradara Terbaik</h4>
+                    <p class="text-sm text-gray-500 relative z-10">Penghargaan untuk visi penyutradaraan (directing)
+                        yang berkarakter dan inovatif.</p>
+                </div>
+                <!-- Award Card 4 -->
+                <div
+                    class="bg-darkcard p-8 rounded-xl border border-gray-800 hover:border-gold-500 transition group relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 -mt-4 -mr-4 text-gray-800 opacity-20 group-hover:text-gold-500/10 transition-colors duration-500">
+                        <i class="fas fa-trophy text-9xl"></i>
+                    </div>
+                    <i class="fas fa-star text-3xl text-gold-500 mb-6 block relative z-10"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">Penghargaan Juri (Special Mention)</h4>
+                    <p class="text-sm text-gray-500 relative z-10">Diberikan secara khusus oleh dewan juri untuk film
+                        dengan pencapaian unik tertentu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dewan Juri Section -->
+    <section id="jury" class="py-20 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-sm text-gold-500 font-bold tracking-widest uppercase mb-2">Penilai Karya</h2>
+            <h3 class="text-3xl md:text-5xl font-serif font-bold text-white mb-16">Dewan Juri 2026</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12">
+                <!-- Jury 1 -->
+                <div>
+                    <div
+                        class="w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 border-4 border-gray-800 hover:border-gold-500 transition duration-300 relative group">
+                        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=400&q=80"
+                            alt="Juri 1"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    </div>
+                    <h4 class="text-2xl font-bold text-white">Joko Anwar</h4>
+                    <p class="text-gold-400 text-sm mb-3">Sutradara & Penulis Skenario</p>
+                    <p class="text-gray-500 text-sm px-4">Dikenal luas lewat karya-karya bergenre thriller dan horor
+                        yang sukses di kancah internasional.</p>
+                </div>
+                <!-- Jury 2 -->
+                <div>
+                    <div
+                        class="w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 border-4 border-gray-800 hover:border-gold-500 transition duration-300 relative group">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+                            alt="Juri 2"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    </div>
+                    <h4 class="text-2xl font-bold text-white">Kamila Andini</h4>
+                    <p class="text-gold-400 text-sm mb-3">Sutradara</p>
+                    <p class="text-gray-500 text-sm px-4">Sutradara perempuan yang karyanya banyak mengangkat isu sosial
+                        dan potret perempuan Indonesia.</p>
+                </div>
+                <!-- Jury 3 -->
+                <div>
+                    <div
+                        class="w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 border-4 border-gray-800 hover:border-gold-500 transition duration-300 relative group">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+                            alt="Juri 3"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    </div>
+                    <h4 class="text-2xl font-bold text-white">Garin Nugroho</h4>
+                    <p class="text-gold-400 text-sm mb-3">Sutradara & Produser</p>
+                    <p class="text-gray-500 text-sm px-4">Sineas senior Indonesia dengan segudang penghargaan dari
+                        festival film Eropa dan Asia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita / Blog Section -->
+    <section id="news" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-sm text-gold-500 font-bold tracking-widest uppercase mb-2">Informasi Terbaru</h2>
+                    <h3 class="text-3xl md:text-5xl font-serif font-bold text-white">Berita Festival</h3>
+                </div>
+                <a href="#"
+                    class="mt-4 md:mt-0 text-gold-400 hover:text-white font-medium transition flex items-center">
+                    Lihat Semua Berita <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- News Card 1 -->
+                <article
+                    class="bg-darkcard rounded-xl overflow-hidden border border-gray-800 hover:border-gray-600 transition group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=600&q=80"
+                            alt="Berita 1"
+                            class="w-full h-full object-cover transform transition duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gold-500 font-bold tracking-wider mb-2 block">10 DESEMBER 2025</span>
+                        <h4 class="text-xl font-bold text-white mb-3 hover:text-gold-400 cursor-pointer transition">Tema
+                            Festival 2026: "Suara Dari Akar Rumput" Resmi Diumumkan</h4>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4">Panitia FFINDIE 2026 resmi mengumumkan tema
+                            tahun ini yang fokus pada isu-isu sosial dari kelompok terpinggirkan.</p>
+                        <a href="#" class="text-sm font-semibold text-white group-hover:text-gold-400">Baca
+                            Selengkapnya</a>
+                    </div>
+                </article>
+
+                <!-- News Card 2 -->
+                <article
+                    class="bg-darkcard rounded-xl overflow-hidden border border-gray-800 hover:border-gray-600 transition group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?auto=format&fit=crop&w=600&q=80"
+                            alt="Berita 2"
+                            class="w-full h-full object-cover transform transition duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gold-500 font-bold tracking-wider mb-2 block">05 JANUARI 2026</span>
+                        <h4 class="text-xl font-bold text-white mb-3 hover:text-gold-400 cursor-pointer transition">
+                            Panduan dan Syarat Pendaftaran Tahun 2026</h4>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4">Pahami kriteria teknis, batas durasi, dan
+                            format pengiriman file sebelum Anda men-submit karya lewat form kami.</p>
+                        <a href="#" class="text-sm font-semibold text-white group-hover:text-gold-400">Baca
+                            Selengkapnya</a>
+                    </div>
+                </article>
+
+                <!-- News Card 3 -->
+                <article
+                    class="bg-darkcard rounded-xl overflow-hidden border border-gray-800 hover:border-gray-600 transition group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=600&q=80"
+                            alt="Berita 3"
+                            class="w-full h-full object-cover transform transition duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gold-500 font-bold tracking-wider mb-2 block">12 JANUARI 2026</span>
+                        <h4 class="text-xl font-bold text-white mb-3 hover:text-gold-400 cursor-pointer transition">
+                            Rangkaian Pre-Event: Workshop Penyutradaraan</h4>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4">Persiapkan diri Anda! Kami akan mengadakan
+                            roadshow ke 5 kota besar untuk memberikan kelas gratis pembuatan film.</p>
+                        <a href="#" class="text-sm font-semibold text-white group-hover:text-gold-400">Baca
+                            Selengkapnya</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Submit Section -->
+    <section id="submit" class="py-24 bg-gradient-to-b from-gold-600 to-gold-500 relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center mix-blend-overlay opacity-20">
+        </div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-darker mb-6 leading-tight">Siap
+                Menunjukkan <br />Karya Terbaik Anda?</h2>
+            <p class="text-lg md:text-xl text-darker/80 mb-10 font-medium">Pendaftaran masih dibuka. Baca guidebook dan
+                submit melalui platform partner resmi kami.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                    class="px-8 py-4 bg-darker hover:bg-black text-white font-bold rounded-full transition shadow-xl text-lg flex items-center justify-center transform hover:scale-105">
+                    Submit via FilmFreeway <i class="fas fa-external-link-alt ml-3 text-sm"></i>
+                </button>
+                <button
+                    class="px-8 py-4 bg-transparent border-2 border-darker text-darker hover:bg-darker hover:text-white font-bold rounded-full transition text-lg flex items-center justify-center">
+                    <i class="fas fa-book mr-2"></i> Baca Panduan
+                </button>
+            </div>
+            <p class="text-darker/60 text-sm mt-6">*Tidak dipungut biaya pendaftaran (Gratis).</p>
+        </div>
+    </section>
+
+    <!-- Sponsors -->
+    <section class="py-16 bg-dark border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm text-gray-500 uppercase tracking-widest font-bold mb-8">Disponsori & Didukung Oleh</p>
+            <div
+                class="flex flex-wrap justify-center items-center gap-10 md:gap-20 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="flex items-center text-2xl font-bold"><i class="fab fa-amazon mr-2 text-4xl"></i> Prime
+                </div>
+                <div class="flex items-center text-2xl font-bold"><i class="fas fa-video mr-2 text-4xl"></i> RENTALKU
+                </div>
+                <div class="flex items-center text-2xl font-bold"><i class="fas fa-film mr-2 text-4xl"></i> KineKlub
+                </div>
+                <div class="flex items-center text-2xl font-bold"><i class="fab fa-spotify mr-2 text-4xl"></i> AudioPlus
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div class="col-span-1 lg:col-span-1">
+                    <a href="#" class="text-3xl font-serif font-bold text-white tracking-wider mb-4 block">
+                        FF<span class="text-gold-500">INDIE</span>
+                    </a>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        Merayakan sinema independen Indonesia. Menjadi wadah bagi para pembuat film untuk terhubung,
+                        berkolaborasi, dan menginspirasi dunia.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-gold-500 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-gold-500 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-gold-500 hover:text-white transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4
+                        class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-l-2 border-gold-500 pl-3">
+                        Navigasi</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-gold-400 text-sm transition">Beranda</a>
+                        </li>
+                        <li><a href="#about" class="text-gray-400 hover:text-gold-400 text-sm transition">Tentang
+                                Festival</a></li>
+                        <li><a href="#timeline" class="text-gray-400 hover:text-gold-400 text-sm transition">Jadwal
+                                Acara</a></li>
+                        <li><a href="#jury" class="text-gray-400 hover:text-gold-400 text-sm transition">Dewan Juri</a>
+                        </li>
+                        <li><a href="#news" class="text-gray-400 hover:text-gold-400 text-sm transition">Berita &
+                                Artikel</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4
+                        class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-l-2 border-gold-500 pl-3">
+                        Informasi Submisi</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-gold-400 text-sm transition">Unduh Guidebook
+                                (PDF)</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold-400 text-sm transition">Syarat &
+                                Ketentuan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold-400 text-sm transition">FAQ Pendaftaran</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold-400 text-sm transition">Ketentuan Hak
+                                Cipta</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4
+                        class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-l-2 border-gold-500 pl-3">
+                        Hubungi Kami</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-gold-500 mt-1 mr-3 w-4 text-center"></i>
+                            <span class="text-gray-400 text-sm">Gedung Kesenian, Jl. Sudirman No. 123, Bandung,
+                                Indonesia 40111</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-gold-500 mr-3 w-4 text-center"></i>
+                            <a href="mailto:info@ffindie.com"
+                                class="text-gray-400 hover:text-gold-400 text-sm transition">info@ffindie.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fab fa-whatsapp text-gold-500 mr-3 w-4 text-center"></i>
+                            <span class="text-gray-400 text-sm">+62 812 3456 7890 (Teks Saja)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="pt-8 border-t border-gray-800 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2026 Festival Film Independen. All rights reserved.
+                </p>
+                <div class="flex space-x-4 text-sm text-gray-600">
+                    <a href="#" class="hover:text-gold-400 transition">Kebijakan Privasi</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-gold-400 transition">Syarat Penggunaan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Countdown Timer (Target: 30 Juni 2026)
+        const countDownDate = new Date("Jun 30, 2026 23:59:59").getTime();
+
+        const x = setInterval(function () {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            // Pad with zero if needed
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "<span class='text-red-500 font-bold'>PENDAFTARAN DITUTUP</span>";
+            }
+        }, 1000);
+
+        // 3. Navbar Scrolling Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+                nav.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                nav.classList.remove('shadow-lg');
+                nav.style.background = 'rgba(10, 10, 10, 0.85)';
+            }
+        });
+    </script>
+</body>
+
+</html>
